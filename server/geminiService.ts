@@ -58,6 +58,9 @@ export function getAiClient(): GoogleGenAI {
   return new GoogleGenAI({
     apiKey,
     httpOptions: {
+      // Vercel AI routes have a 30-second function limit; leave headroom for
+      // response serialization and error handling.
+      timeout: 25_000,
       headers: {
         'User-Agent': 'aistudio-build',
       },
